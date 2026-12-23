@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
 fun CampusFitApp() {
     var tab by remember { mutableStateOf("Discover") }
     var vibe by remember { mutableStateOf("All") }
-    var occasion by remember { mutableStateOf("Everyday") }
+    var occasion by remember { mutableStateOf("All occasions") }
     var weather by remember { mutableStateOf("Any") }
     var collection by remember { mutableStateOf("All") }
     var budget by remember { mutableStateOf("Any budget") }
@@ -123,19 +123,11 @@ fun CampusFitApp() {
                     }
                     item {
                         Text("Choose your vibe", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                            listOf("All", "Minimal", "Streetwear", "Smart", "Sporty", "Ethnic").forEach { v ->
-                                FilterChip(selected = vibe == v, onClick = { vibe = v }, label = { Text(v, fontSize = 10.sp) }, colors = FilterChipDefaults.filterChipColors(selectedContainerColor = lime, selectedLabelColor = bg, labelColor = muted))
-                            }
-                        }
+                        ChoiceRow(listOf("All", "Minimal", "Streetwear", "Smart", "Sporty", "Ethnic"), vibe) { vibe = it }
                     }
                     item {
                         Text("What's the plan?", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                            listOf("Everyday", "Presentation", "Festive", "All occasions").forEach { o ->
-                                FilterChip(selected = occasion == o, onClick = { occasion = o }, label = { Text(o, fontSize = 10.sp) }, colors = FilterChipDefaults.filterChipColors(selectedContainerColor = lime, selectedLabelColor = bg, labelColor = muted))
-                            }
-                        }
+                        ChoiceRow(listOf("Everyday", "Presentation", "Festive", "All occasions"), occasion) { occasion = it }
                     }
                 }
                 if (tab == "My Style") {
